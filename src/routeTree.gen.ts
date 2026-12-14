@@ -10,33 +10,155 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AuthenticatedRouteImport } from './routes/_authenticated'
+import { Route as AuthenticatedAnakRouteImport } from './routes/_authenticated/anak'
+import { Route as AuthenticatedDashboardRouteImport } from './routes/_authenticated/dashboard'
+import { Route as AuthenticatedGuruRouteImport } from './routes/_authenticated/guru'
+import { Route as AuthenticatedKegiatanRouteImport } from './routes/_authenticated/kegiatan'
+import { Route as AuthenticatedKelasRouteImport } from './routes/_authenticated/kelas'
+import { Route as AuthenticatedPerkembanganRouteImport } from './routes/_authenticated/perkembangan'
+import { Route as AuthenticatedPresensiRouteImport } from './routes/_authenticated/presensi'
+import { Route as AuthenticatedRekapPresensiRouteImport } from './routes/_authenticated/rekap-presensi'
+import { Route as AuthenticatedSiswaRouteImport } from './routes/_authenticated/siswa'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AuthenticatedRoute = AuthenticatedRouteImport.update({
+  id: '/_authenticated',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AuthenticatedAnakRoute = AuthenticatedAnakRouteImport.update({
+  id: '/anak',
+  path: '/anak',
+  getParentRoute: () => AuthenticatedRoute,
+} as any)
+const AuthenticatedDashboardRoute = AuthenticatedDashboardRouteImport.update({
+  id: '/dashboard',
+  path: '/dashboard',
+  getParentRoute: () => AuthenticatedRoute,
+} as any)
+const AuthenticatedGuruRoute = AuthenticatedGuruRouteImport.update({
+  id: '/guru',
+  path: '/guru',
+  getParentRoute: () => AuthenticatedRoute,
+} as any)
+const AuthenticatedKegiatanRoute = AuthenticatedKegiatanRouteImport.update({
+  id: '/kegiatan',
+  path: '/kegiatan',
+  getParentRoute: () => AuthenticatedRoute,
+} as any)
+const AuthenticatedKelasRoute = AuthenticatedKelasRouteImport.update({
+  id: '/kelas',
+  path: '/kelas',
+  getParentRoute: () => AuthenticatedRoute,
+} as any)
+const AuthenticatedPerkembanganRoute =
+  AuthenticatedPerkembanganRouteImport.update({
+    id: '/perkembangan',
+    path: '/perkembangan',
+    getParentRoute: () => AuthenticatedRoute,
+  } as any)
+const AuthenticatedPresensiRoute = AuthenticatedPresensiRouteImport.update({
+  id: '/presensi',
+  path: '/presensi',
+  getParentRoute: () => AuthenticatedRoute,
+} as any)
+const AuthenticatedRekapPresensiRoute =
+  AuthenticatedRekapPresensiRouteImport.update({
+    id: '/rekap-presensi',
+    path: '/rekap-presensi',
+    getParentRoute: () => AuthenticatedRoute,
+  } as any)
+const AuthenticatedSiswaRoute = AuthenticatedSiswaRouteImport.update({
+  id: '/siswa',
+  path: '/siswa',
+  getParentRoute: () => AuthenticatedRoute,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/anak': typeof AuthenticatedAnakRoute
+  '/dashboard': typeof AuthenticatedDashboardRoute
+  '/guru': typeof AuthenticatedGuruRoute
+  '/kegiatan': typeof AuthenticatedKegiatanRoute
+  '/kelas': typeof AuthenticatedKelasRoute
+  '/perkembangan': typeof AuthenticatedPerkembanganRoute
+  '/presensi': typeof AuthenticatedPresensiRoute
+  '/rekap-presensi': typeof AuthenticatedRekapPresensiRoute
+  '/siswa': typeof AuthenticatedSiswaRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/anak': typeof AuthenticatedAnakRoute
+  '/dashboard': typeof AuthenticatedDashboardRoute
+  '/guru': typeof AuthenticatedGuruRoute
+  '/kegiatan': typeof AuthenticatedKegiatanRoute
+  '/kelas': typeof AuthenticatedKelasRoute
+  '/perkembangan': typeof AuthenticatedPerkembanganRoute
+  '/presensi': typeof AuthenticatedPresensiRoute
+  '/rekap-presensi': typeof AuthenticatedRekapPresensiRoute
+  '/siswa': typeof AuthenticatedSiswaRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/_authenticated': typeof AuthenticatedRouteWithChildren
+  '/_authenticated/anak': typeof AuthenticatedAnakRoute
+  '/_authenticated/dashboard': typeof AuthenticatedDashboardRoute
+  '/_authenticated/guru': typeof AuthenticatedGuruRoute
+  '/_authenticated/kegiatan': typeof AuthenticatedKegiatanRoute
+  '/_authenticated/kelas': typeof AuthenticatedKelasRoute
+  '/_authenticated/perkembangan': typeof AuthenticatedPerkembanganRoute
+  '/_authenticated/presensi': typeof AuthenticatedPresensiRoute
+  '/_authenticated/rekap-presensi': typeof AuthenticatedRekapPresensiRoute
+  '/_authenticated/siswa': typeof AuthenticatedSiswaRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    | '/'
+    | '/anak'
+    | '/dashboard'
+    | '/guru'
+    | '/kegiatan'
+    | '/kelas'
+    | '/perkembangan'
+    | '/presensi'
+    | '/rekap-presensi'
+    | '/siswa'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to:
+    | '/'
+    | '/anak'
+    | '/dashboard'
+    | '/guru'
+    | '/kegiatan'
+    | '/kelas'
+    | '/perkembangan'
+    | '/presensi'
+    | '/rekap-presensi'
+    | '/siswa'
+  id:
+    | '__root__'
+    | '/'
+    | '/_authenticated'
+    | '/_authenticated/anak'
+    | '/_authenticated/dashboard'
+    | '/_authenticated/guru'
+    | '/_authenticated/kegiatan'
+    | '/_authenticated/kelas'
+    | '/_authenticated/perkembangan'
+    | '/_authenticated/presensi'
+    | '/_authenticated/rekap-presensi'
+    | '/_authenticated/siswa'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AuthenticatedRoute: typeof AuthenticatedRouteWithChildren
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +170,110 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/_authenticated': {
+      id: '/_authenticated'
+      path: ''
+      fullPath: '/'
+      preLoaderRoute: typeof AuthenticatedRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/_authenticated/anak': {
+      id: '/_authenticated/anak'
+      path: '/anak'
+      fullPath: '/anak'
+      preLoaderRoute: typeof AuthenticatedAnakRouteImport
+      parentRoute: typeof AuthenticatedRoute
+    }
+    '/_authenticated/dashboard': {
+      id: '/_authenticated/dashboard'
+      path: '/dashboard'
+      fullPath: '/dashboard'
+      preLoaderRoute: typeof AuthenticatedDashboardRouteImport
+      parentRoute: typeof AuthenticatedRoute
+    }
+    '/_authenticated/guru': {
+      id: '/_authenticated/guru'
+      path: '/guru'
+      fullPath: '/guru'
+      preLoaderRoute: typeof AuthenticatedGuruRouteImport
+      parentRoute: typeof AuthenticatedRoute
+    }
+    '/_authenticated/kegiatan': {
+      id: '/_authenticated/kegiatan'
+      path: '/kegiatan'
+      fullPath: '/kegiatan'
+      preLoaderRoute: typeof AuthenticatedKegiatanRouteImport
+      parentRoute: typeof AuthenticatedRoute
+    }
+    '/_authenticated/kelas': {
+      id: '/_authenticated/kelas'
+      path: '/kelas'
+      fullPath: '/kelas'
+      preLoaderRoute: typeof AuthenticatedKelasRouteImport
+      parentRoute: typeof AuthenticatedRoute
+    }
+    '/_authenticated/perkembangan': {
+      id: '/_authenticated/perkembangan'
+      path: '/perkembangan'
+      fullPath: '/perkembangan'
+      preLoaderRoute: typeof AuthenticatedPerkembanganRouteImport
+      parentRoute: typeof AuthenticatedRoute
+    }
+    '/_authenticated/presensi': {
+      id: '/_authenticated/presensi'
+      path: '/presensi'
+      fullPath: '/presensi'
+      preLoaderRoute: typeof AuthenticatedPresensiRouteImport
+      parentRoute: typeof AuthenticatedRoute
+    }
+    '/_authenticated/rekap-presensi': {
+      id: '/_authenticated/rekap-presensi'
+      path: '/rekap-presensi'
+      fullPath: '/rekap-presensi'
+      preLoaderRoute: typeof AuthenticatedRekapPresensiRouteImport
+      parentRoute: typeof AuthenticatedRoute
+    }
+    '/_authenticated/siswa': {
+      id: '/_authenticated/siswa'
+      path: '/siswa'
+      fullPath: '/siswa'
+      preLoaderRoute: typeof AuthenticatedSiswaRouteImport
+      parentRoute: typeof AuthenticatedRoute
+    }
   }
 }
 
+interface AuthenticatedRouteChildren {
+  AuthenticatedAnakRoute: typeof AuthenticatedAnakRoute
+  AuthenticatedDashboardRoute: typeof AuthenticatedDashboardRoute
+  AuthenticatedGuruRoute: typeof AuthenticatedGuruRoute
+  AuthenticatedKegiatanRoute: typeof AuthenticatedKegiatanRoute
+  AuthenticatedKelasRoute: typeof AuthenticatedKelasRoute
+  AuthenticatedPerkembanganRoute: typeof AuthenticatedPerkembanganRoute
+  AuthenticatedPresensiRoute: typeof AuthenticatedPresensiRoute
+  AuthenticatedRekapPresensiRoute: typeof AuthenticatedRekapPresensiRoute
+  AuthenticatedSiswaRoute: typeof AuthenticatedSiswaRoute
+}
+
+const AuthenticatedRouteChildren: AuthenticatedRouteChildren = {
+  AuthenticatedAnakRoute: AuthenticatedAnakRoute,
+  AuthenticatedDashboardRoute: AuthenticatedDashboardRoute,
+  AuthenticatedGuruRoute: AuthenticatedGuruRoute,
+  AuthenticatedKegiatanRoute: AuthenticatedKegiatanRoute,
+  AuthenticatedKelasRoute: AuthenticatedKelasRoute,
+  AuthenticatedPerkembanganRoute: AuthenticatedPerkembanganRoute,
+  AuthenticatedPresensiRoute: AuthenticatedPresensiRoute,
+  AuthenticatedRekapPresensiRoute: AuthenticatedRekapPresensiRoute,
+  AuthenticatedSiswaRoute: AuthenticatedSiswaRoute,
+}
+
+const AuthenticatedRouteWithChildren = AuthenticatedRoute._addFileChildren(
+  AuthenticatedRouteChildren,
+)
+
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AuthenticatedRoute: AuthenticatedRouteWithChildren,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
