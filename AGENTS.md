@@ -28,3 +28,9 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+- All app data lives in browser LocalStorage via `src/lib/sipaud/store.ts` (the assignment requires it); pages under `_authenticated` are `ssr: false` for that reason.
+- Business rules (bill status, attendance %, payments) stay pure in `src/lib/sipaud/calc.ts` so they can be unit-tested.
+- Role access is enforced in each route's `beforeLoad` with `wajibPeran` from `src/lib/sipaud/akses.ts`.
+- jsPDF/xlsx are loaded only in the browser through `muatPustaka()` in `src/lib/sipaud/export.ts`; never import them statically.

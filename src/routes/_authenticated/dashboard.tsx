@@ -2,7 +2,6 @@ import { Link, createFileRoute } from "@tanstack/react-router";
 import {
   AlertCircle,
   BadgeCheck,
-  CalendarDays,
   CircleDollarSign,
   GraduationCap,
   HeartPulse,
@@ -57,11 +56,6 @@ function AgendaDanInfo() {
       <Panel
         judul="Jadwal kegiatan sekolah"
         ket="Agenda terdekat"
-        aksi={
-          <Button asChild size="sm" variant="outline">
-            <Link to="/jadwal">Lihat kalender</Link>
-          </Button>
-        }
       >
         {agenda.length === 0 ? (
           <Kosong>Belum ada agenda mendatang.</Kosong>
@@ -88,11 +82,6 @@ function AgendaDanInfo() {
       <Panel
         judul="Informasi dan pengumuman"
         ket="Kabar terbaru dari sekolah"
-        aksi={
-          <Button asChild size="sm" variant="outline">
-            <Link to="/pengumuman">Semua pengumuman</Link>
-          </Button>
-        }
       >
         {info.length === 0 ? (
           <Kosong>Belum ada pengumuman.</Kosong>
@@ -335,15 +324,7 @@ function Dashboard() {
             </div>
           </Panel>
         ) : (
-          <Panel judul="Kalender" ket="Lihat agenda sekolah bulan ini">
-            <div className="grid h-64 place-items-center">
-              <Button asChild>
-                <Link to="/jadwal">
-                  <CalendarDays /> Buka jadwal dan kalender
-                </Link>
-              </Button>
-            </div>
-          </Panel>
+          <div />
         )}
       </div>
 

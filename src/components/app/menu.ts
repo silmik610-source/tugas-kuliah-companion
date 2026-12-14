@@ -2,14 +2,10 @@ import {
   Baby,
   BarChart3,
   BookOpen,
-  CalendarDays,
   ClipboardCheck,
-  FileText,
   GraduationCap,
   LayoutDashboard,
-  Megaphone,
   School,
-  Settings,
   Sprout,
   Users,
   Wallet,
@@ -27,10 +23,6 @@ export const MENU = [
   { to: "/kegiatan", label: "Kegiatan Pembelajaran", icon: BookOpen, peran: ["admin", "guru"], grup: "Kegiatan Belajar" },
   { to: "/perkembangan", label: "Perkembangan Anak", icon: Sprout, peran: ["admin", "guru"], grup: "Kegiatan Belajar" },
   { to: "/keuangan", label: "Pembayaran SPP", icon: Wallet, peran: ["admin", "guru"], grup: "Administrasi" },
-  { to: "/jadwal", label: "Jadwal & Kalender", icon: CalendarDays, peran: ["admin", "guru", "orangtua"], grup: "Administrasi" },
-  { to: "/pengumuman", label: "Pengumuman", icon: Megaphone, peran: ["admin", "guru", "orangtua"], grup: "Administrasi" },
-  { to: "/laporan", label: "Laporan Sekolah", icon: FileText, peran: ["admin"], grup: "Administrasi" },
-  { to: "/pengaturan", label: "Pengaturan", icon: Settings, peran: ["admin"], grup: "Administrasi" },
 ] as const satisfies readonly { to: string; label: string; icon: unknown; peran: readonly Role[]; grup: string }[];
 
 export function judulHalaman(path: string): string {

@@ -16,6 +16,7 @@ import { Route as AuthenticatedDashboardRouteImport } from './routes/_authentica
 import { Route as AuthenticatedGuruRouteImport } from './routes/_authenticated/guru'
 import { Route as AuthenticatedKegiatanRouteImport } from './routes/_authenticated/kegiatan'
 import { Route as AuthenticatedKelasRouteImport } from './routes/_authenticated/kelas'
+import { Route as AuthenticatedKeuanganRouteImport } from './routes/_authenticated/keuangan'
 import { Route as AuthenticatedPerkembanganRouteImport } from './routes/_authenticated/perkembangan'
 import { Route as AuthenticatedPresensiRouteImport } from './routes/_authenticated/presensi'
 import { Route as AuthenticatedRekapPresensiRouteImport } from './routes/_authenticated/rekap-presensi'
@@ -55,6 +56,11 @@ const AuthenticatedKelasRoute = AuthenticatedKelasRouteImport.update({
   path: '/kelas',
   getParentRoute: () => AuthenticatedRoute,
 } as any)
+const AuthenticatedKeuanganRoute = AuthenticatedKeuanganRouteImport.update({
+  id: '/keuangan',
+  path: '/keuangan',
+  getParentRoute: () => AuthenticatedRoute,
+} as any)
 const AuthenticatedPerkembanganRoute =
   AuthenticatedPerkembanganRouteImport.update({
     id: '/perkembangan',
@@ -85,6 +91,7 @@ export interface FileRoutesByFullPath {
   '/guru': typeof AuthenticatedGuruRoute
   '/kegiatan': typeof AuthenticatedKegiatanRoute
   '/kelas': typeof AuthenticatedKelasRoute
+  '/keuangan': typeof AuthenticatedKeuanganRoute
   '/perkembangan': typeof AuthenticatedPerkembanganRoute
   '/presensi': typeof AuthenticatedPresensiRoute
   '/rekap-presensi': typeof AuthenticatedRekapPresensiRoute
@@ -97,6 +104,7 @@ export interface FileRoutesByTo {
   '/guru': typeof AuthenticatedGuruRoute
   '/kegiatan': typeof AuthenticatedKegiatanRoute
   '/kelas': typeof AuthenticatedKelasRoute
+  '/keuangan': typeof AuthenticatedKeuanganRoute
   '/perkembangan': typeof AuthenticatedPerkembanganRoute
   '/presensi': typeof AuthenticatedPresensiRoute
   '/rekap-presensi': typeof AuthenticatedRekapPresensiRoute
@@ -111,6 +119,7 @@ export interface FileRoutesById {
   '/_authenticated/guru': typeof AuthenticatedGuruRoute
   '/_authenticated/kegiatan': typeof AuthenticatedKegiatanRoute
   '/_authenticated/kelas': typeof AuthenticatedKelasRoute
+  '/_authenticated/keuangan': typeof AuthenticatedKeuanganRoute
   '/_authenticated/perkembangan': typeof AuthenticatedPerkembanganRoute
   '/_authenticated/presensi': typeof AuthenticatedPresensiRoute
   '/_authenticated/rekap-presensi': typeof AuthenticatedRekapPresensiRoute
@@ -125,6 +134,7 @@ export interface FileRouteTypes {
     | '/guru'
     | '/kegiatan'
     | '/kelas'
+    | '/keuangan'
     | '/perkembangan'
     | '/presensi'
     | '/rekap-presensi'
@@ -137,6 +147,7 @@ export interface FileRouteTypes {
     | '/guru'
     | '/kegiatan'
     | '/kelas'
+    | '/keuangan'
     | '/perkembangan'
     | '/presensi'
     | '/rekap-presensi'
@@ -150,6 +161,7 @@ export interface FileRouteTypes {
     | '/_authenticated/guru'
     | '/_authenticated/kegiatan'
     | '/_authenticated/kelas'
+    | '/_authenticated/keuangan'
     | '/_authenticated/perkembangan'
     | '/_authenticated/presensi'
     | '/_authenticated/rekap-presensi'
@@ -212,6 +224,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedKelasRouteImport
       parentRoute: typeof AuthenticatedRoute
     }
+    '/_authenticated/keuangan': {
+      id: '/_authenticated/keuangan'
+      path: '/keuangan'
+      fullPath: '/keuangan'
+      preLoaderRoute: typeof AuthenticatedKeuanganRouteImport
+      parentRoute: typeof AuthenticatedRoute
+    }
     '/_authenticated/perkembangan': {
       id: '/_authenticated/perkembangan'
       path: '/perkembangan'
@@ -249,6 +268,7 @@ interface AuthenticatedRouteChildren {
   AuthenticatedGuruRoute: typeof AuthenticatedGuruRoute
   AuthenticatedKegiatanRoute: typeof AuthenticatedKegiatanRoute
   AuthenticatedKelasRoute: typeof AuthenticatedKelasRoute
+  AuthenticatedKeuanganRoute: typeof AuthenticatedKeuanganRoute
   AuthenticatedPerkembanganRoute: typeof AuthenticatedPerkembanganRoute
   AuthenticatedPresensiRoute: typeof AuthenticatedPresensiRoute
   AuthenticatedRekapPresensiRoute: typeof AuthenticatedRekapPresensiRoute
@@ -261,6 +281,7 @@ const AuthenticatedRouteChildren: AuthenticatedRouteChildren = {
   AuthenticatedGuruRoute: AuthenticatedGuruRoute,
   AuthenticatedKegiatanRoute: AuthenticatedKegiatanRoute,
   AuthenticatedKelasRoute: AuthenticatedKelasRoute,
+  AuthenticatedKeuanganRoute: AuthenticatedKeuanganRoute,
   AuthenticatedPerkembanganRoute: AuthenticatedPerkembanganRoute,
   AuthenticatedPresensiRoute: AuthenticatedPresensiRoute,
   AuthenticatedRekapPresensiRoute: AuthenticatedRekapPresensiRoute,
